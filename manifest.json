@@ -1,8 +1,8 @@
 {
   "name": "Menu Via Vai",
   "short_name": "Via Vai",
-  "description": "Menu digital du restaurant Via Vai",
-  "start_url": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#184824",
@@ -10,11 +10,6 @@
     {
       "src": "images/logo.webp",
       "sizes": "192x192",
-      "type": "image/webp"
-    },
-    {
-      "src": "images/logo.webp",
-      "sizes": "512x512",
       "type": "image/webp"
     }
   ]
