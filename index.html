@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Digital - Via Vai</title>
+  <meta name="description" content="Consultez le menu digital de Via Vai : pizzas, pâtes, salades et spécialités italiennes.">
+  <meta name="theme-color" content="#184824">
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Via Vai">
+  <link rel="icon" href="images/logo.webp" type="image/webp">
+  <meta property="og:title" content="Menu Digital - Via Vai">
+  <meta property="og:description" content="Découvrez notre carte : pizzas, pâtes, antipasti et plus encore.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/logo.webp">
+  <link rel="icon" href="images/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Via Vai",
+    "servesCuisine": "Italian",
+    "url": "https://mickael-inova.github.io/viavai-menu/",
+    "hasMenu": {
+      "@type": "Menu",
+      "name": "Menu Digital Via Vai",
+      "description": "Pizzas, pâtes, salades et spécialités italiennes"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <img id="logo" src="images/logo.webp" alt="Logo" class="logo">
+      <div class="lang-switch">
+        <button id="btn-fr" class="active">FR</button>
+        <button id="btn-en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="menu-content">
+    <p style="text-align:center; padding:40px; color:#666;">Chargement du menu...</p>
+  </main>
+
+  <div id="allergen-filter" class="allergen-filter" style="display:none;">
+    <p><strong>Masquer les plats contenant :</strong></p>
+    <div id="filter-list"></div>
+  </div>
+
+  <footer style="text-align:center; padding:20px; color:#999; font-size:0.85rem;">
+    <!-- Légende désactivée (redondante avec le filtre) -->
+    <!--
+    <div id="allergens-legend" class="allergens-legend"></div>
+    -->
+    <p>Menu digital par <a href="https://www.agence-inova.fr" target="_blank" style="color:#184824; text-decoration:none;">Agence Inova</a></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/app-supabase.js"></script>
+</body>
+</html>

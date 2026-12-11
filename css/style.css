@@ -1,0 +1,233 @@
+:root {
+  --green: #184824;
+  --terracotta: #c45c26;
+  --bg: #ffffff;
+  --card: #ffffff;
+  --text: #222;
+  --muted: #666;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid #eee;
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.logo { height: 48px; object-fit: contain; }
+
+.lang-switch button {
+  background: transparent;
+  border: 1px solid var(--green);
+  color: var(--green);
+  padding: 6px 12px;
+  margin-left: 6px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.lang-switch button.active {
+  background: var(--green);
+  color: white;
+}
+
+#menu-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Home : catégories illustrées */
+.categories-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.category-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 1;
+  background: #f0f0f0;
+}
+
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.category-card .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(24,72,36,0.75), rgba(24,72,36,0.2));
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+}
+
+.category-card h3 {
+  color: white;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Page catégorie */
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.category-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  color: var(--green);
+}
+
+.dish-card {
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #f0f0f0;
+}
+
+.dish-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background: #eee;
+  display: block;
+}
+
+.dish-info { 
+  padding: 14px 16px; 
+  width: 100%;
+}
+
+.dish-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.dish-header h3 {
+  font-size: 1.1rem;
+  margin-right: 12px;
+  flex: 1;
+  color: var(--green);
+}
+
+.price {
+  font-weight: 700;
+  color: var(--terracotta);
+  font-size: 1.1rem;
+  white-space: nowrap;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.allergens {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.allergens-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.allergen {
+  background: #f5f5f5;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.allergens-legend {
+  max-width: 800px;
+  margin: 24px auto;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+.allergens-legend h3 { margin-bottom: 8px; font-size: 1rem; color: var(--green); }
+
+.legend-items { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+
+.allergen-filter {
+  max-width: 800px;
+  margin: 16px auto;
+  padding: 0 16px;
+  font-size: 0.9rem;
+}
+
+.allergen-filter label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 8px 4px 0;
+  background: #f5f5f5;
+  padding: 4px 10px;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.allergen-filter input { accent-color: var(--terracotta); }
+
+@media (min-width: 600px) {
+  .categories-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .dish-card { flex-direction: row; }
+  .dish-card img { width: 180px; height: 140px; flex-shrink: 0; }
+}
